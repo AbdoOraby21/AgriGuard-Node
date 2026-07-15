@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --ag-green-50:  #f0fdf4;
+  --ag-green-100: #dcfce7;
+  --ag-green-200: #bbf7d0;
+  --ag-green-300: #86efac;
+  --ag-green-400: #52b788;
+  --ag-green-500: #40916c;
+  --ag-green-600: #2d6a4f;
+  --ag-green-700: #1b4332;
+  --ag-green-800: #081c15;
+  --ag-sand:       #f5f3ec;
+  --ag-sand-2:     #e4e0d4;
+  --ag-gold:       #f4d35e;
+  --ag-red:        #e76f51;
+  --ag-orange:     #ee9b00;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Cairo', 'Inter', 'Segoe UI', Tahoma, sans-serif;
+  background: var(--ag-sand);
+  color: #1b4332;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  direction: rtl;
+}
+
+/* Range slider global styling */
+input[type="range"] {
+  height: 6px;
+  border-radius: 3px;
+  background: #e4e0d4;
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2d6a4f;
+  cursor: pointer;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(27,67,50,.3);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2d6a4f;
+  cursor: pointer;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(27,67,50,.3);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f0eee4; }
+::-webkit-scrollbar-thumb { background: #b7e4c7; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #52b788; }
+
+/* Pulse keyframes */
+@keyframes ag-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.ag-pulse { animation: ag-pulse 1.4s ease-in-out infinite; }
+
+@keyframes ag-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.ag-blink { animation: ag-blink 1s ease-in-out infinite; }
+
+/* Recharts RTL helper */
+.recharts-cartesian-axis-tick-value,
+.recharts-polar-angle-axis-tick,
+.recharts-text {
+  font-family: 'Cairo', 'Inter', sans-serif !important;
+}
+
+button {
+  font-family: inherit;
+}
